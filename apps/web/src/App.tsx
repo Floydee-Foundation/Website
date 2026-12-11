@@ -102,6 +102,11 @@ import gallerySosChildrensVillage2 from "./assets/gallery/sos-childrens-village-
 import gallerySosChildrensVillage3 from "./assets/gallery/sos-childrens-village-session-03.jpg";
 import gallerySosChildrensVillage4 from "./assets/gallery/sos-childrens-village-session-04.jpg";
 import gallerySosChildrensVillage5 from "./assets/gallery/sos-childrens-village-session-05.jpg";
+import galleryCommunityHealthCamp1 from "./assets/gallery/community-health-awareness-camp-01.jpg";
+import galleryCommunityHealthCamp2 from "./assets/gallery/community-health-awareness-camp-02.jpg";
+import galleryCommunityHealthCamp3 from "./assets/gallery/community-health-awareness-camp-03.jpg";
+import galleryCommunityHealthCamp4 from "./assets/gallery/community-health-awareness-camp-04.jpg";
+import galleryCommunityHealthCamp5 from "./assets/gallery/community-health-awareness-camp-05.jpg";
 import galleryMentalHealthSummit1 from "./assets/gallery/mental-health-summit-2026-01.jpg";
 import galleryMentalHealthSummit2 from "./assets/gallery/mental-health-summit-2026-02.jpg";
 import galleryMentalHealthSummit3 from "./assets/gallery/mental-health-summit-2026-03.jpg";
@@ -251,7 +256,7 @@ type StudentTestimonial = {
   program: string;
   quote: string;
 };
-type GalleryCategory = "Mental Health Summit 2026" | "Sakhi Program" | "AAROHI Program" | "Cervical Cancer Awareness" | "Health Screening Camp";
+type GalleryCategory = "Mental Health Summit 2026" | "Sakhi Program" | "Cervical Cancer Awareness" | "Health Screening Camp" | "AAROHI Program";
 type GalleryImage = {
   alt: string;
   caption: string;
@@ -439,7 +444,7 @@ const programPages: Record<ProgramSlug, ProgramPage> = {
       ],
       secondaryImage: healthCamp2,
       secondaryImageAlt: "A health professional supporting students during a Floydee AAROHI session",
-      impactMetric: "150+",
+      impactMetric: "220+",
       impactLabel: "girls reached through screening",
       impactText: "A school-based AAROHI health screening camp in Kolkata connected adolescent girls with awareness, preventive care, and informed next steps.",
       callToAction: ["Bring AAROHI to your community", "/book-a-program"],
@@ -832,6 +837,19 @@ const studentTestimonials: StudentTestimonial[] = [
 ];
 
 const gallerySections: GallerySection[] = [
+  {
+    category: "AAROHI Program",
+    images: [
+      { alt: "Community members gathered outdoors for a health awareness camp", caption: "Community Health Awareness Camp", image: galleryCommunityHealthCamp1 },
+      { alt: "A health worker speaking with women at a community health awareness camp", caption: "Community Health Awareness Camp", image: galleryCommunityHealthCamp2 },
+      { alt: "A facilitator explaining nutrition with a food chart during a community health awareness camp", caption: "Community Health Awareness Camp", image: galleryCommunityHealthCamp3 },
+      { alt: "Women and families listening during a community health awareness session", caption: "Community Health Awareness Camp", image: galleryCommunityHealthCamp4 },
+      { alt: "A health worker completing registration forms with women and children at a community health awareness camp", caption: "Community Health Awareness Camp", image: galleryCommunityHealthCamp5 }
+    ],
+    layout: "three-two",
+    summary: "Bringing healthcare to women's doorsteps, free, with dignity and care.",
+    title: "Community Health Awareness Camp"
+  },
   {
     category: "Mental Health Summit 2026",
     images: [
@@ -1851,7 +1869,7 @@ function HomePage() {
           <div className="hero-media" aria-hidden="true">
             <img src={homeHeroHealthScreening} alt="" />
             <div className="hero-card hero-card-primary">
-              <strong>150+</strong>
+              <strong>220+</strong>
               <span>girls reached through screening initiatives</span>
             </div>
             <div className="hero-card hero-card-secondary">
@@ -2039,7 +2057,7 @@ function HomePage() {
             <h2 id="impact-title">Measured in access opened, not promises made.</h2>
           </div>
           <div className="metrics">
-            <article><strong>150+</strong><span>girls supported in screening initiatives</span></article>
+            <article><strong>220+</strong><span>girls supported in screening initiatives</span></article>
             <article><strong>30+</strong><span>partner relationships: 20+ VIDYA + 10+ Naree</span></article>
             <article><strong>3</strong><span>core programs across care and opportunity</span></article>
             <article><strong>3</strong><span>named pathways: AAROHI, SAKHI, and VIDYA</span></article>
@@ -2552,7 +2570,7 @@ function ImpactPage() {
       <PageHero eyebrow="Impact" title="Measured in access opened, not promises made." text="Impact at Floydee is tracked through participation, partner engagement, program delivery, and the practical pathways opened for girls, women, and youth." image={websiteImpactHero} imageFit="contain" />
       <section className="page-section">
         <div className="page-grid four">
-          <article className="metric-card"><strong>150+</strong><span>girls supported in screening initiatives</span></article>
+          <article className="metric-card"><strong>220+</strong><span>girls supported in screening initiatives</span></article>
           <article className="metric-card"><strong>30+</strong><span>partner relationships: 20+ VIDYA + 10+ Naree</span></article>
           <article className="metric-card"><strong>3</strong><span>core programs across care and opportunity</span></article>
           <article className="metric-card"><strong>3</strong><span>named pathways: AAROHI, SAKHI, and VIDYA</span></article>
@@ -2611,19 +2629,19 @@ function JoinPage({ kind }: { kind?: "volunteer" | "partner" | "book" | "campaig
 }
 
 function GalleryPage() {
-  const categories: GalleryCategory[] = ["Mental Health Summit 2026", "Sakhi Program", "AAROHI Program", "Cervical Cancer Awareness", "Health Screening Camp"];
+  const categories: GalleryCategory[] = ["AAROHI Program", "Mental Health Summit 2026", "Sakhi Program", "Cervical Cancer Awareness", "Health Screening Camp"];
   const categoryIds: Record<GalleryCategory, string> = {
+    "AAROHI Program": "aarohi-program",
     "Cervical Cancer Awareness": "cervical-cancer-awareness",
     "Health Screening Camp": "health-screening-camp",
     "Mental Health Summit 2026": "mental-health-summit-2026",
-    "AAROHI Program": "aarohi-program",
     "Sakhi Program": "sakhi-program"
   };
   const categoryLabels: Record<GalleryCategory, string> = {
+    "AAROHI Program": "Moments from AAROHI Program",
     "Cervical Cancer Awareness": "Moments from Cervical Cancer Awareness Session",
     "Health Screening Camp": "Moments from Health Screening Camp",
     "Mental Health Summit 2026": "Moments from Mental Health Summit 2026",
-    "AAROHI Program": "Moments from AAROHI Program",
     "Sakhi Program": "Moments from Sakhi Program"
   };
   const imageCount = gallerySections.reduce((total, section) => total + section.images.length, 0);
